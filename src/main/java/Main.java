@@ -9,7 +9,6 @@ Kod bazowy programu Commit4_0:
 
 import java.io.IOException;
 import java.util.Collection;
-
 import java.util.Scanner;
 
 class Main {
@@ -17,20 +16,45 @@ class Main {
     try {
       Service s = new Service();
       Scanner skaner = new Scanner(System.in);
+      boolean dziala = true;
 
-      System.out.print("Podaj imie studenta: ");
-      String imie = skaner.nextLine();
-      System.out.print("Podaj wiek studenta: ");
-      int wiek = skaner.nextInt();
+      while (dziala) {
+        System.out.println("\n1 - Dodaj studenta");
+        System.out.println("2 - Wypisz wszystkich studentow");
+        System.out.println("0 - Wyjscie");
+        System.out.print("Wybierz opcje: ");
+        int wybor = skaner.nextInt();
+        skaner.nextLine();
 
-      s.addStudent(new Student(imie, wiek));
+        switch (wybor) {
+          case 1:
+            System.out.print("Podaj imie studenta: ");
+            String imie = skaner.nextLine();
+            System.out.print("Podaj wiek studenta: ");
+            int wiek = skaner.nextInt();
+            skaner.nextLine();
+            s.addStudent(new Student(imie, wiek));
+            break;
 
-      Collection<Student> students = s.getStudents();
-      for(Student current : students) {
-        System.out.println(current.ToString());
+          case 2:
+            Collection<Student> students = s.getStudents();
+            for (Student current : students) {
+              System.out.println(current.ToString());
+            }
+            break;
+
+          case 0:
+            dziala = false;
+            break;
+
+          default:
+            System.out.println("Nieprawidlowa opcja.");
+            break;
+        }
       }
+
     } catch (IOException e) {
-        System.out.println("Blad pliku: " + e.getMessage());
+      System.out.println("Blad pliku: " + e.getMessage());
     }
   }
 }
