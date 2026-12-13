@@ -13,6 +13,9 @@ public class Student {
   public String GetName() { return Name; }
   public String GetLastName() { return LastName; }
   public int GetAge() { return Age; }
+  public boolean Matches(String lastName, int age) {
+    return LastName.equalsIgnoreCase(lastName) && Age == age;
+  }
 
   public String ToString() {
     return Name + " " + LastName + " " + Integer.toString(Age);

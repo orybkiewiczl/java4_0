@@ -21,6 +21,7 @@ class Main {
       while (dziala) {
         System.out.println("\n1 - Dodaj studenta");
         System.out.println("2 - Wypisz wszystkich studentow");
+        System.out.println("3 - Wyszukaj studentow po nazwisku i wieku");
         System.out.println("0 - Wyjscie");
         System.out.print("Wybierz opcje: ");
         int wybor = skaner.nextInt();
@@ -45,6 +46,26 @@ class Main {
             }
             break;
 
+            case 3:
+              System.out.print("Podaj szukane nazwisko: ");
+            String szukaneNazwisko = skaner.nextLine();
+            System.out.print("Podaj szukany wiek: ");
+            int szukanyWiek = skaner.nextInt();
+            skaner.nextLine();
+
+            Collection<Student> wszyscy = s.getStudents();
+            boolean znaleziono = false;
+            for (Student current : wszyscy) {
+              if (current.Matches(szukaneNazwisko, szukanyWiek)) {
+                System.out.println(current.ToString());
+                znaleziono = true;
+              }
+            }
+            if (!znaleziono) {
+              System.out.println("Brak studentow spelniajacych kryteria.");
+            }
+            break;
+            
           case 0:
             dziala = false;
             break;
