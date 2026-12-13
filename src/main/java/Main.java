@@ -8,20 +8,29 @@ Kod bazowy programu Commit4_0:
 */
 
 import java.io.IOException;
+import java.util.Collection;
+
+import java.util.Scanner;
 
 class Main {
   public static void main(String[] args) {
     try {
       Service s = new Service();
-      s.addStudent(new Student("Krzysztof", 20));
-      s.addStudent(new Student("Janusz", 40));
+      Scanner skaner = new Scanner(System.in);
 
-      var students = s.getStudents();
+      System.out.print("Podaj imie studenta: ");
+      String imie = skaner.nextLine();
+      System.out.print("Podaj wiek studenta: ");
+      int wiek = skaner.nextInt();
+
+      s.addStudent(new Student(imie, wiek));
+
+      Collection<Student> students = s.getStudents();
       for(Student current : students) {
         System.out.println(current.ToString());
       }
     } catch (IOException e) {
-
+        System.out.println("Blad pliku: " + e.getMessage());
     }
   }
 }
