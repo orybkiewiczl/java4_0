@@ -26,6 +26,7 @@ class Main {
         System.out.println("2 - Wypisz wszystkich studentow");
         System.out.println("3 - Wyszukaj studentow po nazwisku i wieku");
         System.out.println("4 - Filtruj studentow po przedziale wiekowym");
+        System.out.println("5 - Policz liczbe studentow w bazie");
         System.out.println("0 - Wyjscie");
         System.out.print("Wybierz opcje: ");
         int wybor = skaner.nextInt();
@@ -88,6 +89,11 @@ class Main {
             if (!znalezionoWPrzedziale) {
               System.out.println("Brak studentow w podanym przedziale wiekowym.");
             }
+            break;
+
+            case 5:
+            Collection<Student> listaDoPoliczenia = s.getStudents();
+            System.out.println("Liczba studentow w bazie: " + listaDoPoliczenia.size());
             break;
             
           case 0:
