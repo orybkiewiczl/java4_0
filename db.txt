@@ -1,7 +1,2 @@
-Krzysztof 20
-Janusz 40
-Krzysztof 20
-Janusz 40
-asd 12
-Jan 23
-Kasia 21
+Kasia Kowalska 21
+Ania Kowal 20

@@ -30,10 +30,12 @@ class Main {
           case 1:
             System.out.print("Podaj imie studenta: ");
             String imie = skaner.nextLine();
+            System.out.print("Podaj nazwisko studenta: ");
+            String nazwisko = skaner.nextLine();
             System.out.print("Podaj wiek studenta: ");
             int wiek = skaner.nextInt();
             skaner.nextLine();
-            s.addStudent(new Student(imie, wiek));
+            s.addStudent(new Student(imie,nazwisko, wiek));
             break;
 
           case 2:
