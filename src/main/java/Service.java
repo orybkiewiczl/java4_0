@@ -5,26 +5,56 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+
 public class Service {
 
+  private int klucz;
+
+  public Service(int klucz) {
+    this.klucz = klucz;
+  }
+
+  private String szyfrujCezarem(String tekst, int przesuniecie) {
+    StringBuilder wynik = new StringBuilder();
+    for (int i = 0; i < tekst.length(); i++) {
+      char c = tekst.charAt(i);
+      if (c >= 'a' && c <= 'z') {
+        int shift = ((c - 'a' + przesuniecie) % 26 + 26) % 26;
+        wynik.append((char) ('a' + shift));
+      } else if (c >= 'A' && c <= 'Z') {
+        int shift = ((c - 'A' + przesuniecie) % 26 + 26) % 26;
+        wynik.append((char) ('A' + shift));
+      } else if (c >= '0' && c <= '9') {
+        int shift = ((c - '0' + przesuniecie) % 10 + 10) % 10;
+        wynik.append((char) ('0' + shift));
+      } else {
+        wynik.append(c);
+      }
+    }
+    return wynik.toString();
+  }
+
   public void addStudent(Student student) throws IOException {
-    var f = new FileWriter("db.txt", true);
-    var b = new BufferedWriter(f);
-    b.append(student.ToString());
+    FileWriter f = new FileWriter("db.txt", true);
+    BufferedWriter b = new BufferedWriter(f);
+    b.append(szyfrujCezarem(student.ToString(), klucz));
     b.newLine();
     b.close();
   }
 
   public Collection<Student> getStudents() throws IOException {
-    var ret = new ArrayList<Student>();
-    var f = new FileReader("db.txt");
-    var reader = new BufferedReader(f);
+    ArrayList<Student> ret = new ArrayList<Student>();
+    FileReader f = new FileReader("db.txt");
+    BufferedReader reader = new BufferedReader(f);
     String line = "";
     while (true) {
       line = reader.readLine();
-      if(line == null)
+      if (line == null)
         break;
-      ret.add(Student.Parse(line));
+      if (line.trim().isEmpty())
+        continue;
+      String odszyfrowana = szyfrujCezarem(line, -klucz);
+      ret.add(Student.Parse(odszyfrowana));
     }
     reader.close();
     return ret;

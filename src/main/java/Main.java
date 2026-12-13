@@ -14,8 +14,11 @@ import java.util.Scanner;
 class Main {
   public static void main(String[] args) {
     try {
-      Service s = new Service();
       Scanner skaner = new Scanner(System.in);
+      System.out.print("Podaj klucz szyfru Cezara : ");
+      int klucz = skaner.nextInt();
+      skaner.nextLine();
+      Service s = new Service(klucz);
       boolean dziala = true;
 
       while (dziala) {
@@ -65,7 +68,7 @@ class Main {
               System.out.println("Brak studentow spelniajacych kryteria.");
             }
             break;
-            
+
           case 0:
             dziala = false;
             break;
