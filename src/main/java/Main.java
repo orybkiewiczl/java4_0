@@ -25,6 +25,7 @@ class Main {
         System.out.println("\n1 - Dodaj studenta");
         System.out.println("2 - Wypisz wszystkich studentow");
         System.out.println("3 - Wyszukaj studentow po nazwisku i wieku");
+        System.out.println("4 - Filtruj studentow po przedziale wiekowym");
         System.out.println("0 - Wyjscie");
         System.out.print("Wybierz opcje: ");
         int wybor = skaner.nextInt();
@@ -69,6 +70,26 @@ class Main {
             }
             break;
 
+            case 4:
+            System.out.print("Podaj minimalny wiek: ");
+            int minWiek = skaner.nextInt();
+            System.out.print("Podaj maksymalny wiek: ");
+            int maxWiek = skaner.nextInt();
+            skaner.nextLine();
+
+            Collection<Student> doFiltrowania = s.getStudents();
+            boolean znalezionoWPrzedziale = false;
+            for (Student current : doFiltrowania) {
+              if (current.GetAge() >= minWiek && current.GetAge() <= maxWiek) {
+                System.out.println(current.ToString());
+                znalezionoWPrzedziale = true;
+              }
+            }
+            if (!znalezionoWPrzedziale) {
+              System.out.println("Brak studentow w podanym przedziale wiekowym.");
+            }
+            break;
+            
           case 0:
             dziala = false;
             break;
