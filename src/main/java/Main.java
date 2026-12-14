@@ -27,6 +27,7 @@ class Main {
         System.out.println("3 - Wyszukaj studentow po nazwisku i wieku");
         System.out.println("4 - Filtruj studentow po przedziale wiekowym");
         System.out.println("5 - Policz liczbe studentow w bazie");
+        System.out.println("6 - Wyszukaj studenta po imieniu");
         System.out.println("0 - Wyjscie");
         System.out.print("Wybierz opcje: ");
         int wybor = skaner.nextInt();
@@ -93,9 +94,20 @@ class Main {
             }
             break;
 
-            case 5:
+          case 5:
             Collection<Student> listaDoPoliczenia = s.getStudents();
             System.out.println("Liczba studentow w bazie: " + listaDoPoliczenia.size());
+            break;
+
+            case 6:
+            System.out.print("Podaj imie szukanego studenta: ");
+            String szukaneImie = skaner.nextLine();
+            Student znaleziony = s.findStudentByName(szukaneImie);
+            if (znaleziony != null) {
+              System.out.println("Znaleziono: " + znaleziony.ToString());
+            } else {
+              System.out.println("Nie znaleziono studenta o podanym imieniu.");
+            }
             break;
             
           case 0:
