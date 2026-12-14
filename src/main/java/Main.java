@@ -28,6 +28,7 @@ class Main {
         System.out.println("4 - Filtruj studentow po przedziale wiekowym");
         System.out.println("5 - Policz liczbe studentow w bazie");
         System.out.println("6 - Wyszukaj studenta po imieniu");
+        System.out.println("7 - Usun studenta");
         System.out.println("0 - Wyjscie");
         System.out.print("Wybierz opcje: ");
         int wybor = skaner.nextInt();
@@ -107,6 +108,19 @@ class Main {
               System.out.println("Znaleziono: " + znaleziony.ToString());
             } else {
               System.out.println("Nie znaleziono studenta o podanym imieniu.");
+            }
+            break;
+
+            case 7:
+            System.out.print("Podaj imie studenta do usuniecia: ");
+            String imieDoUsuniecia = skaner.nextLine();
+            System.out.print("Podaj nazwisko studenta do usuniecia: ");
+            String nazwiskoDoUsuniecia = skaner.nextLine();
+
+            if (s.removeStudent(imieDoUsuniecia, nazwiskoDoUsuniecia)) {
+              System.out.println("Student zostal usuniety z bazy.");
+            } else {
+              System.out.println("Nie znaleziono takiego studenta.");
             }
             break;
             

@@ -69,4 +69,33 @@ public Student findStudentByName(String name) throws IOException {
     }
     return null;
   }
+
+  private void saveStudents(Collection<Student> students) throws IOException {
+    FileWriter f = new FileWriter("db.txt", false); // false = nadpisuje plik od zera
+    BufferedWriter b = new BufferedWriter(f);
+    for (Student student : students) {
+      b.append(szyfrujCezarem(student.ToString(), klucz));
+      b.newLine();
+    }
+    b.close();
+  }
+
+  public boolean removeStudent(String name, String lastName) throws IOException {
+    Collection<Student> students = getStudents();
+    ArrayList<Student> pozostali = new ArrayList<Student>();
+    boolean usunieto = false;
+
+    for (Student current : students) {
+      if (current.GetName().equalsIgnoreCase(name) && current.GetLastName().equalsIgnoreCase(lastName)) {
+        usunieto = true;
+      } else {
+        pozostali.add(current);
+      }
+    }
+
+    if (usunieto) {
+      saveStudents(pozostali);
+    }
+    return usunieto;
+  }
 }
