@@ -41,7 +41,9 @@ class Main {
             System.out.print("Podaj wiek studenta: ");
             int wiek = skaner.nextInt();
             skaner.nextLine();
-            s.addStudent(new Student(imie,nazwisko, wiek));
+            System.out.print("Podaj date urodzenia : ");
+            String dataUrodzenia = skaner.nextLine();
+            s.addStudent(new Student(imie, nazwisko, wiek, dataUrodzenia));
             break;
 
           case 2:
