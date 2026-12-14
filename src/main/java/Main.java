@@ -29,6 +29,7 @@ class Main {
         System.out.println("5 - Policz liczbe studentow w bazie");
         System.out.println("6 - Wyszukaj studenta po imieniu");
         System.out.println("7 - Usun studenta");
+        System.out.println("8 - Zaktualizuj dane studenta");
         System.out.println("0 - Wyjscie");
         System.out.print("Wybierz opcje: ");
         int wybor = skaner.nextInt();
@@ -55,8 +56,8 @@ class Main {
             }
             break;
 
-            case 3:
-              System.out.print("Podaj szukane nazwisko: ");
+          case 3:
+            System.out.print("Podaj szukane nazwisko: ");
             String szukaneNazwisko = skaner.nextLine();
             System.out.print("Podaj szukany wiek: ");
             int szukanyWiek = skaner.nextInt();
@@ -75,7 +76,7 @@ class Main {
             }
             break;
 
-            case 4:
+          case 4:
             System.out.print("Podaj minimalny wiek: ");
             int minWiek = skaner.nextInt();
             System.out.print("Podaj maksymalny wiek: ");
@@ -100,7 +101,7 @@ class Main {
             System.out.println("Liczba studentow w bazie: " + listaDoPoliczenia.size());
             break;
 
-            case 6:
+          case 6:
             System.out.print("Podaj imie szukanego studenta: ");
             String szukaneImie = skaner.nextLine();
             Student znaleziony = s.findStudentByName(szukaneImie);
@@ -111,7 +112,7 @@ class Main {
             }
             break;
 
-            case 7:
+          case 7:
             System.out.print("Podaj imie studenta do usuniecia: ");
             String imieDoUsuniecia = skaner.nextLine();
             System.out.print("Podaj nazwisko studenta do usuniecia: ");
@@ -119,6 +120,22 @@ class Main {
 
             if (s.removeStudent(imieDoUsuniecia, nazwiskoDoUsuniecia)) {
               System.out.println("Student zostal usuniety z bazy.");
+            } else {
+              System.out.println("Nie znaleziono takiego studenta.");
+            }
+            break;
+
+          case 8:
+            System.out.print("Podaj imie studenta: ");
+            String imieDoZmiany = skaner.nextLine();
+            System.out.print("Podaj nazwisko studenta: ");
+            String nazwiskoDoZmiany = skaner.nextLine();
+            System.out.print("Podaj nowy wiek: ");
+            int nowyWiek = skaner.nextInt();
+            skaner.nextLine();
+
+            if (s.updateStudentAge(imieDoZmiany, nazwiskoDoZmiany, nowyWiek)) {
+              System.out.println("Wiek studenta zostal zaktualizowany.");
             } else {
               System.out.println("Nie znaleziono takiego studenta.");
             }

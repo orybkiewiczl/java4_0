@@ -98,4 +98,21 @@ public Student findStudentByName(String name) throws IOException {
     }
     return usunieto;
   }
+
+  public boolean updateStudentAge(String name, String lastName, int newAge) throws IOException {
+    Collection<Student> students = getStudents();
+    boolean zaktualizowano = false;
+
+    for (Student current : students) {
+      if (current.GetName().equalsIgnoreCase(name) && current.GetLastName().equalsIgnoreCase(lastName)) {
+        current.SetAge(newAge);
+        zaktualizowano = true;
+      }
+    }
+
+    if (zaktualizowano) {
+      saveStudents(students);
+    }
+    return zaktualizowano;
+  }
 }

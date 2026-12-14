@@ -15,6 +15,7 @@ public class Student {
   public String GetName() { return Name; }
   public String GetLastName() { return LastName; }
   public int GetAge() { return Age; }
+  public void SetAge(int age) { Age = age; }
   public String GetBirthDate() { return BirthDate; }
 
   public boolean Matches(String lastName, int age) {
